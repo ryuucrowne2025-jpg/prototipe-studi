@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prototipe Hasil Studi - Wireframe</title>
+<meta name="claude:search" content="Prototipe wireframe interaktif halaman Hasil Studi (Transkrip/KHS) portal akademik dengan lima layar: Beranda, Ringkasan Studi, Daftar Nilai dengan pencarian dan tab semester, Detail Mata Kuliah, dan Panduan Membaca Nilai. Memakai data contoh dan tampilan hitam putih sederhana seperti wireframe.">
+<style>
+:root{--bg:#fff;--fg:#111;--mut:#666;--line:#111;--soft:#eee;--mid:#ccc;--inv:#111;--invfg:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--fg:#f2f2f2;--mut:#aaa;--line:#ddd;--soft:#262626;--mid:#444;--inv:#f2f2f2;--invfg:#111}}
+:root[data-theme="dark"]{--bg:#161616;--fg:#f2f2f2;--mut:#aaa;--line:#ddd;--soft:#262626;--mid:#444;--inv:#f2f2f2;--invfg:#111}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,Arial,sans-serif}
+.app{max-width:860px;margin:0 auto;padding:14px}
+.note{font-size:12px;color:var(--mut);border:1px dashed var(--mid);padding:6px 10px;margin-bottom:10px}
+.top{border:2px solid var(--line);padding:10px 14px;font-weight:700;display:flex;justify-content:space-between}
+.crumb{font-size:13px;margin:12px 0 6px;color:var(--mut)}.crumb a,.lnk{color:var(--fg);text-decoration:underline;cursor:pointer;background:none;border:0;padding:0;font:inherit}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tab{border:1.5px solid var(--line);background:var(--bg);color:var(--fg);padding:7px 12px;cursor:pointer;font:inherit}
+.tab.on{background:var(--mid);font-weight:700}
+h1{font-size:21px;margin:14px 0 8px}
+.btn{border:2px solid var(--line);background:var(--mid);color:var(--fg);padding:8px 14px;cursor:pointer;font:inherit;font-weight:700}
+.card{border:1.5px solid var(--line);padding:12px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.big{font-size:28px;font-weight:700}
+input[type=text]{flex:1;min-width:0;border:2px solid var(--line);background:var(--bg);color:var(--fg);padding:9px;font:inherit}
+.row{display:flex;gap:8px}
+.wrap{max-height:340px;overflow:auto;border:1.5px solid var(--line)}
+table{border-collapse:collapse;width:100%}
+th{position:sticky;top:0;background:var(--inv);color:var(--invfg);text-align:left;padding:9px 10px}
+td{padding:9px 10px;border-top:1px solid var(--mid)}tr.r{cursor:pointer}tr.r:nth-child(even){background:var(--soft)}
+tr.r:hover,tr.r:focus{outline:3px solid var(--line);outline-offset:-3px;background:var(--bg)}
+.q{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--invfg);color:var(--inv);text-align:center;font-size:13px;line-height:20px;cursor:pointer;margin-left:6px;border:0;padding:0}
+.empty{padding:22px;text-align:center;color:var(--mut)}
+dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:0}dt{font-weight:700}dd{margin:0}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="note">Prototipe wireframe. Semua mata kuliah dan nilai adalah data contoh.</div>
+<div class="top"><span>Portal Akademik</span><span>Mahasiswa</span></div>
+<div id="v"></div>
+</div>
+<script>
+var D=[["MK-101","Algoritma dan Pemrograman",3,"A",4,1,"2021"],["MK-102","Matematika Diskrit",3,"B+",3.5,1,"2021"],["MK-103","Pengantar Teknologi Informasi",2,"A",4,1,"2021"],["MK-201","Basis Data",3,"A",4,2,"2022"],["MK-202","Struktur Data",3,"B",3,2,"2022"],["MK-203","Jaringan Komputer",3,"B+",3.5,2,"2022"],["MK-301","Statistika",3,"B",3,3,"2022"],["MK-302","Interaksi Manusia-Komputer",2,"A",4,3,"2023"],["MK-303","Sistem Operasi",3,"B+",3.5,3,"2023"],["MK-401","Rekayasa Perangkat Lunak",3,"A",4,4,"2023"],["MK-402","Pemrograman Web",3,"A",4,4,"2023"],["MK-403","Metode Penelitian",3,"B+",3.5,4,"2024"]];
+var st={q:"",s:0,sel:0},v=document.getElementById("v");
+function go(h){location.hash=h}
+function crumb(a){return '<div class="crumb">'+a.map(function(x,i){return x[1]&&i<a.length-1?'<a onclick="go(\''+x[1]+'\')" class="lnk">'+x[0]+'</a>':x[0]}).join(" &gt; ")+'</div>'}
+function nav(on){return '<div class="tabs">'+[["Ringkasan","ringkasan"],["Daftar Nilai","nilai"],["Panduan","panduan"]].map(function(t){return '<button class="tab'+(t[1]==on?' on':'')+'" onclick="go(\''+t[1]+'\')">'+t[0]+'</button>'}).join("")+'</div>'}
+function list(){var q=st.q.toLowerCase();return D.filter(function(d){return (!st.s||d[5]==st.s)&&(!q||d[1].toLowerCase().indexOf(q)>-1||d[0].toLowerCase().indexOf(q)>-1)})}
+function rows(){var l=list(),sks=l.reduce(function(a,d){return a+d[2]},0);
+ return {n:l.length,sks:sks,h:l.length?l.map(function(d){return '<tr class="r" tabindex="0" onclick="pick('+D.indexOf(d)+')" onkeydown="if(event.key==\'Enter\')pick('+D.indexOf(d)+')"><td>'+d[1]+'</td><td>'+d[2]+'</td><td><b>'+d[3]+'</b></td><td>&gt;</td></tr>'}).join(""):'<tr><td colspan="4" class="empty">Mata kuliah tidak ditemukan. Periksa ejaan atau pilih semester lain.</td></tr>'}}
+function pick(i){st.sel=i;go("detail")}
+function upd(){var r=rows();document.getElementById("tb").innerHTML=r.h;document.getElementById("inf").textContent="Menampilkan "+r.n+" mata kuliah - Total "+r.sks+" SKS"}
+function setS(i){st.s=i;render()}
+function render(){var h=location.hash.slice(1)||"beranda",x="";
+ if(h=="beranda")x='<h1>Beranda</h1><div class="card"><b>Hasil Studi</b><p>Lihat nilai mata kuliah yang sudah ditempuh.</p><button class="btn" onclick="go(\'ringkasan\')">Lihat Hasil Studi</button></div><div class="grid"><div class="card">Keuangan</div><div class="card">Perpustakaan</div><div class="card">Layanan lain</div></div>';
+ else if(h=="ringkasan")x=crumb([["Beranda","beranda"],["Hasil Studi","ringkasan"],["Ringkasan"]])+nav("ringkasan")+'<h1>Ringkasan Studi</h1><div class="grid"><div class="card">Total SKS<div class="big">'+D.reduce(function(a,d){return a+d[2]},0)+'</div></div><div class="card">Mata kuliah<div class="big">'+D.length+'</div></div><div class="card">Semester<div class="big">4</div></div></div><p><button class="btn" onclick="go(\'nilai\')">Lihat Daftar Nilai</button></p>';
+ else if(h=="nilai"){var r=rows();x=crumb([["Beranda","beranda"],["Hasil Studi","ringkasan"],["Daftar Nilai"]])+nav("nilai")+'<h1>Daftar Nilai Mata Kuliah</h1><div class="row"><input type="text" id="q" placeholder="Cari mata kuliah (nama atau kode)" value="'+st.q+'" aria-label="Cari mata kuliah"><button class="btn" onclick="st.q=document.getElementById(\'q\').value;upd()">Cari</button></div><div class="tabs">'+["Semua",1,2,3,4].map(function(t,i){return '<button class="tab'+(st.s==i?' on':'')+'" onclick="setS('+i+')">'+(i?'Sem '+t:t)+'</button>'}).join("")+'</div><p id="inf" style="font-style:italic;margin:6px 0">Menampilkan '+r.n+' mata kuliah - Total '+r.sks+' SKS</p><div class="wrap"><table><thead><tr><th>Mata Kuliah</th><th>SKS</th><th>Nilai<button class="q" title="Arti kolom" onclick="go(\'panduan\')">?</button></th><th></th></tr></thead><tbody id="tb">'+r.h+'</tbody></table></div><p style="font-size:12px;color:var(--mut)">Klik baris untuk melihat detail. Judul kolom tetap terlihat saat tabel di-scroll.</p>'}
+ else if(h=="detail"){var d=D[st.sel];x=crumb([["Beranda","beranda"],["Hasil Studi","ringkasan"],["Daftar Nilai","nilai"],["Detail"]])+'<h1>'+d[1]+'</h1><div class="card"><div class="big">'+d[3]+'</div><dl><dt>Kode</dt><dd>'+d[0]+'</dd><dt>SKS</dt><dd>'+d[2]+'</dd><dt>Bobot</dt><dd>'+d[4]+' <button class="lnk" onclick="go(\'panduan\')">Apa arti bobot?</button></dd><dt>Semester</dt><dd>'+d[5]+'</dd><dt>Tahun</dt><dd>'+d[6]+'</dd></dl></div><button class="btn" onclick="go(\'nilai\')">Kembali ke Daftar Nilai</button>'}
+ else if(h=="panduan")x=crumb([["Beranda","beranda"],["Hasil Studi","ringkasan"],["Panduan"]])+nav("panduan")+'<h1>Panduan Membaca Nilai</h1><div class="card"><dl><dt>Mata Kuliah</dt><dd>Nama mata kuliah yang pernah ditempuh.</dd><dt>SKS</dt><dd>Satuan kredit semester mata kuliah.</dd><dt>Nilai</dt><dd>Nilai huruf yang diperoleh.</dd><dt>Bobot</dt><dd>Angka yang mewakili nilai huruf (teks contoh).</dd><dt>Semester</dt><dd>Semester mata kuliah ditempuh.</dd><dt>Tahun</dt><dd>Tahun mata kuliah ditempuh.</dd></dl></div><button class="btn" onclick="go(\'nilai\')">Kembali ke Daftar Nilai</button>';
+ v.innerHTML=x}
+window.addEventListener("hashchange",render);render();
+</script>
+</body>
+</html>
